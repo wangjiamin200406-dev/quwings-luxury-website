@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuWings | 奢侈品AI云穿戴专区</title>
+  <!-- 外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            'deep-black': '#0A0A0A',
+            'charcoal': '#1A1A1A',
+            'platinum': '#E5E4E2',
+          },
+          fontFamily: {
+            'display': ['Cormorant Garamond', 'serif'],
+            'sans': ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-stroke {
+        -webkit-text-stroke: 1px rgba(212, 175, 55, 0.5);
+      }
+      .gold-gradient {
+        background: linear-gradient(135deg, #D4AF37 0%, #F9F292 50%, #D4AF37 100%);
+      }
+      .hover-float {
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .hover-float:hover {
+        transform: translateY(-10px);
+      }
+      .scroll-indicator {
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+        40% {transform: translateY(-10px);}
+        60% {transform: translateY(-5px);}
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-deep-black text-white font-sans antialiased">
+  <!-- 导航栏 -->
+  <header id="main-nav" class="fixed w-full top-0 z-50 transition-all duration-700">
+    <div class="container mx-auto px-6 py-6 flex justify-between items-center">
+      <a href="#" class="flex items-center space-x-3">
+        <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center">
+          <span class="text-deep-black font-display font-bold text-xl">QW</span>
+        </div>
+        <span class="text-2xl font-display font-light tracking-wider">QUWINGS</span>
+      </a>
+      
+      <!-- 桌面导航 -->
+      <nav class="hidden md:flex items-center space-x-10">
+        <a href="#collections" class="text-sm uppercase tracking-[0.2em] hover:text-gold transition-colors duration-300">系列作品</a>
+        <a href="#technology" class="text-sm uppercase tracking-[0.2em] hover:text-gold transition-colors duration-300">AI科技</a>
+        <a href="#partners" class="text-sm uppercase tracking-[0.2em] hover:text-gold transition-colors duration-300">合作品牌</a>
+        <a href="#experience" class="text-sm uppercase tracking-[0.2em] hover:text-gold transition-colors duration-300">尊享体验</a>
+        <a href="#contact" class="text-sm uppercase tracking-[0.2em] hover:text-gold transition-colors duration-300">联系我们</a>
+      </nav>
+      
+      <!-- 功能图标 -->
+      <div class="flex items-center space-x-6">
+        <a href="#" class="hover:text-gold transition-colors"><i class="fa fa-search text-lg"></i></a>
+        <a href="#" class="hover:text-gold transition-colors"><i class="fa fa-user text-lg"></i></a>
+        <a href="#" class="hover:text-gold transition-colors relative hidden md:block">
+          <i class="fa fa-shopping-bag text-lg"></i>
+          <span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-gold text-deep-black text-xs flex items-center justify-center">2</span>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden text-2xl hover:text-gold transition-colors">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="md:hidden bg-charcoal/95 backdrop-blur-md hidden">
+      <div class="container mx-auto px-6 py-6 flex flex-col space-y-6">
+        <a href="#collections" class="text-sm uppercase tracking-[0.2em] py-3 border-b border-gray-800 hover:text-gold transition-colors">系列作品</a>
+        <a href="#technology" class="text-sm uppercase tracking-[0.2em] py-3 border-b border-gray-800 hover:text-gold transition-colors">AI科技</a>
+        <a href="#partners" class="text-sm uppercase tracking-[0.2em] py-3 border-b border-gray-800 hover:text-gold transition-colors">合作品牌</a>
+        <a href="#experience" class="text-sm uppercase tracking-[0.2em] py-3 border-b border-gray-800 hover:text-gold transition-colors">尊享体验</a>
+        <a href="#contact" class="text-sm uppercase tracking-[0.2em] py-3 hover:text-gold transition-colors">联系我们</a>
+        
+        <div class="pt-4 border-t border-gray-800">
+          <a href="#" class="inline-block py-3 px-6 border border-gold text-gold text-sm uppercase tracking-[0.2em] hover:bg-gold hover:text-deep-black transition-colors duration-300">
+            查看购物袋
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 英雄区 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://picsum.photos/id/63/1920/1080" alt="奢华智能腕表特写" class="w-full h-full object-cover opacity-80">
+        <div class="absolute inset-0 bg-gradient-to-b from-deep-black/40 via-deep-black/60 to-deep-black"></div>
+      </div>
+      
+      <div class="container mx-auto px-6 z-10 text-center">
+        <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-display font-light leading-none mb-6 opacity-0 translate-y-8 transition-all duration-1000" id="hero-title">
+          <span class="block">奢华与</span>
+          <span class="text-gold font-normal">AI云技术</span>
+          <span class="block mt-2">的完美融合</span>
+        </h1>
+        
+        <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-2xl mx-auto mb-12 text-gray-300 opacity-0 translate-y-8 transition-all duration-1000 delay-300" id="hero-desc">
+          源自瑞士的精密工艺，搭载前沿人工智能技术，与Chanel、Gucci等顶级奢侈品牌联袂呈现
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-4 opacity-0 translate-y-8 transition-all duration-1000 delay-500" id="hero-cta">
+          <a href="#collections" class="px-10 py-4 bg-gold text-deep-black uppercase tracking-[0.2em] font-medium hover:opacity-90 transition-all duration-300 shadow-lg shadow-gold/20">
+            探索系列
+          </a>
+          <a href="#technology" class="px-10 py-4 border border-white text-white uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-all duration-300">
+            了解技术
+          </a>
+        </div>
+      </div>
+      
+      <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 scroll-indicator">
+        <a href="#collections" class="text-gray-400 hover:text-gold transition-colors">
+          <i class="fa fa-angle-down text-3xl"></i>
+        </a>
+      </div>
+    </section>
+    
+    <!-- 合作品牌 -->
+    <section id="partners" class="py-16 bg-charcoal">
+      <div class="container mx-auto px-6">
+        <p class="text-center text-gray-400 text-sm uppercase tracking-[0.3em] mb-12">独家合作品牌</p>
+        
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+          <div class="grayscale hover:grayscale-0 transition-all duration-700 opacity-70 hover:opacity-100 transform hover:scale-105">
+            <span class="text-3xl md:text-4xl font-display font-light tracking-widest">CHANEL</span>
+          </div>
+          <div class="grayscale hover:grayscale-0 transition-all duration-700 opacity-70 hover:opacity-100 transform hover:scale-105">
+            <span class="text-3xl md:text-4xl font-display font-light tracking-widest">GUCCI</span>
+          </div>
+          <div class="grayscale hover:grayscale-0 transition-all duration-700 opacity-70 hover:opacity-100 transform hover:scale-105">
+            <span class="text-3xl md:text-4xl font-display font-light tracking-widest">HERMÈS</span>
+          </div>
+          <div class="grayscale hover:grayscale-0 transition-all duration-700 opacity-70 hover:opacity-100 transform hover:scale-105">
+            <span class="text-3xl md:text-4xl font-display font-light tracking-widest">LOUIS VUITTON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 系列作品 -->
+    <section id="collections" class="py-24 bg-deep-black">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-display font-light mb-6">
+            <span class="text-gold font-normal">标志性</span> 系列作品
+          </h2>
+          <p class="text-gray-400">每一件作品均由瑞士工匠手工打造，融合尖端AI云技术，为您呈现前所未有的奢华智能体验</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <!-- Chanel系列 -->
+          <div class="group relative overflow-hidden rounded-lg hover-float">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://picsum.photos/id/87/800/1000" alt="Chanel智能珠宝系列" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/60 to-transparent opacity-80"></div>
+            <div class="absolute bottom-0 left-0 p-8">
+              <span class="text-gold text-sm uppercase tracking-[0.2em]">Chanel</span>
+              <h3 class="text-2xl font-display font-light mt-3 mb-4">Connected Elegance</h3>
+              <p class="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">智能珠宝系列，可监测健康数据并与您的数字世界无缝连接</p>
+              <a href="#" class="inline-flex items-center text-sm uppercase tracking-[0.2em] group-hover:text-gold transition-colors">
+                探索系列 <i class="fa fa-long-arrow-right ml-3 transform group-hover:translate-x-2 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Gucci系列 -->
+          <div class="group relative overflow-hidden rounded-lg hover-float">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://picsum.photos/id/62/800/1000" alt="Gucci智能腕表系列" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/60 to-transparent opacity-80"></div>
+            <div class="absolute bottom-0 left-0 p-8">
+              <span class="text-gold text-sm uppercase tracking-[0.2em]">Gucci</span>
+              <h3 class="text-2xl font-display font-light mt-3 mb-4">Intelligent Craftsmanship</h3>
+              <p class="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">智能腕表系列，融合经典设计与云端AI助手功能</p>
+              <a href="#" class="inline-flex items-center text-sm uppercase tracking-[0.2em] group-hover:text-gold transition-colors">
+                探索系列 <i class="fa fa-long-arrow-right ml-3 transform group-hover:translate-x-2 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Hermès系列 -->
+          <div class="group relative overflow-hidden rounded-lg hover-float">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://picsum.photos/id/91/800/1000" alt="Hermès智能手环系列" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/60 to-transparent opacity-80"></div>
+            <div class="absolute bottom-0 left-0 p-8">
+              <span class="text-gold text-sm uppercase tracking-[0.2em]">Hermès</span>
+              <h3 class="text-2xl font-display font-light mt-3 mb-4">Cloud Silk</h3>
+              <p class="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">智能丝巾手环，采用特殊面料与嵌入式AI芯片</p>
+              <a href="#" class="inline-flex items-center text-sm uppercase tracking-[0.2em] group-hover:text-gold transition-colors">
+                探索系列 <i class="fa fa-long-arrow-right ml-3 transform group-hover:translate-x-2 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-16">
+          <a href="#" class="inline-block px-10 py-4 border border-gray-700 text-white uppercase tracking-[0.2em] font-medium hover:border-gold hover:text-gold transition-all duration-300">
+            查看全部系列
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- AI科技 -->
+    <section id="technology" class="py-24 bg-charcoal relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-1/3 h-full bg-deep-black -skew-x-12 transform origin-top-right z-0"></div>
+      
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span class="text-gold text-sm uppercase tracking-[0.2em]">革命性技术</span>
+            <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-display font-light mt-3 mb-8">
+              AI与 <span class="text-gold font-normal">云端</span> 融合
+            </h2>
+            
+            <p class="text-gray-300 mb-10">我们的奢华穿戴设备融合瑞士精密工程与尖端人工智能技术，通过云端连接，为您创造前所未有的个性化体验，完美适应您的生活方式。</p>
+            
+            <div class="space-y-8">
+              <div class="flex gap-6">
+                <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                  <i class="fa fa-microchip text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-display font-medium mb-3">自适应AI系统</h3>
+                  <p class="text-gray-400 text-sm">智能学习您的偏好，自动调整功能与界面，提供个性化体验</p>
+                </div>
+              </div>
+              
+              <div class="flex gap-6">
+                <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                  <i class="fa fa-cloud text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-display font-medium mb-3">安全云同步</h3>
+                  <p class="text-gray-400 text-sm">银行级加密技术保护您的个人数据，实现多设备无缝同步</p>
+                </div>
+              </div>
+              
+              <div class="flex gap-6">
+                <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                  <i class="fa fa-battery-full text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-display font-medium mb-3">长效续航技术</h3>
+                  <p class="text-gray-400 text-sm">智能电源管理系统，单次充电可支持长达7天使用</p>
+                </div>
+              </div>
+            </div>
+            
+            <a href="#" class="inline-block mt-12 px-10 py-4 bg-gold text-deep-black uppercase tracking-[0.2em] font-medium hover:opacity-90 transition-all duration-300 shadow-lg shadow-gold/20">
+              深入了解技术
+            </a>
+          </div>
+          
+          <div class="relative">
+            <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl">
+              <img src="https://picsum.photos/id/88/800/600" alt="奢侈品智能穿戴设备细节" class="w-full h-auto">
+            </div>
+            <div class="absolute -bottom-6 -left-6 w-full h-full border border-gold rounded-lg -z-0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 尊享体验 -->
+    <section id="experience" class="py-24 bg-deep-black">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-display font-light mb-6">
+            <span class="text-gold font-normal">奢华</span> 尊享体验
+          </h2>
+          <p class="text-gray-400">除了卓越的产品，我们更为您提供专属的VIP服务，打造全方位的奢华体验</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-charcoal p-8 rounded-lg hover-float">
+            <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center text-gold mb-6">
+              <i class="fa fa-user-secret text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-display font-medium mb-4">私人专属管家</h3>
+            <p class="text-gray-400">24/7专属技术管家，随时为您提供设备设置、维护与咨询服务</p>
+          </div>
+          
+          <div class="bg-charcoal p-8 rounded-lg hover-float">
+            <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center text-gold mb-6">
+              <i class="fa fa-ticket text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-display font-medium mb-4">独家活动邀请</h3>
+            <p class="text-gray-400">优先参与时装周、新品发布会与限量版预售等专属活动</p>
+          </div>
+          
+          <div class="bg-charcoal p-8 rounded-lg hover-float">
+            <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center text-gold mb-6">
+              <i class="fa fa-diamond text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-display font-medium mb-4">白金级售后服务</h3>
+            <p class="text-gray-400">专属配送安装，每年一次大师级保养，终身技术支持</p>
+          </div>
+        </div>
+        
+        <!-- 客户评价 -->
+        <div class="mt-24">
+          <h3 class="text-2xl font-display font-light text-center mb-12">
+            客户 <span class="text-gold font-normal">体验</span>
+          </h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-charcoal p-8 rounded-lg border border-gray-800">
+              <div class="text-gold mb-6">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p class="text-gray-300 italic mb-6">"Chanel智能珠宝系列将AI技术与经典设计完美融合，这是数字时代的奢华重新定义。"</p>
+              <div class="flex items-center">
+                <img src="https://picsum.photos/id/64/100/100" alt="客户肖像" class="w-12 h-12 rounded-full object-cover mr-4">
+                <div>
+                  <h4 class="font-medium">Sophia Laurent</h4>
+                  <p class="text-gray-500 text-sm">时尚编辑</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-charcoal p-8 rounded-lg border border-gray-800">
+              <div class="text-gold mb-6">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p class="text-gray-300 italic mb-6">"Gucci智能腕表已无缝融入我的生活，其AI功能总能在我意识到需求之前就提供相应服务。"</p>
+              <div class="flex items-center">
+                <img src="https://picsum.photos/id/91/100/100" alt="客户肖像" class="w-12 h-12 rounded-full object-cover mr-4">
+                <div>
+                  <h4 class="font-medium">Alexander Wei</h4>
+                  <p class="text-gray-500 text-sm">科技企业家</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-charcoal p-8 rounded-lg border border-gray-800">
+              <div class="text-gold mb-6">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p class="text-gray-300 italic mb-6">"QuWings完美平衡了尖端科技与低调奢华，私人管家服务更是无可挑剔。"</p>
+              <div class="flex items-center">
+                <img src="https://picsum.photos/id/65/100/100" alt="客户肖像" class="w-12 h-12 rounded-full object-cover mr-4">
+                <div>
+                  <h4 class="font-medium">Isabella Romano</h4>
+                  <p class="text-gray-500 text-sm">艺术品收藏家</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 联系与订阅 -->
+    <section id="contact" class="py-24 bg-charcoal relative">
+      <div class="absolute inset-0 opacity-5">
+        <img src="https://picsum.photos/id/36/1920/1080" alt="奢华精品店内饰" class="w-full h-full object-cover">
+      </div>
+      
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-display font-light mb-6">
+            加入我们的 <span class="text-gold font-normal">专属</span> 圈层
+          </h2>
+          <p class="text-gray-400">订阅获取新品发布、限量系列与私人活动的第一手资讯</p>
+        </div>
+        
+        <form class="max-w-xl mx-auto">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input type="email" placeholder="您的电子邮箱" class="flex-grow bg-deep-black/50 border border-gray-700 px-5 py-4 focus:outline-none focus:border-gold transition-colors text-white placeholder-gray-500">
+            <button type="submit" class="px-8 py-4 bg-gold text-deep-black uppercase tracking-[0.2em] font-medium hover:opacity-90 transition-all duration-300 whitespace-nowrap">
+              订阅
+            </button>
+          </div>
+          <p class="text-gray-500 text-sm mt-4 text-center">订阅即表示您同意我们的隐私政策并愿意接收最新资讯</p>
+        </form>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+          <div class="text-center">
+            <h3 class="text-xl font-display font-medium mb-4">精品店地址</h3>
+            <p class="text-gray-400 mb-2">Rue du Rhône 62</p>
+            <p class="text-gray-400 mb-2">1204 日内瓦，瑞士</p>
+            <p class="text-gray-400">+41 22 123 4567</p>
+          </div>
+          
+          <div class="text-center">
+            <h3 class="text-xl font-display font-medium mb-4">联系我们</h3>
+            <p class="text-gray-400 mb-2">concierge@quwings.com</p>
+            <p class="text-gray-400 mb-2">周一至周五: 9:00-19:00 (中欧时间)</p>
+            <p class="text-gray-400">周六: 10:00-17:00 (中欧时间)</p>
+          </div>
+          
+          <div class="text-center">
+            <h3 class="text-xl font-display font-medium mb-4">关注我们</h3>
+            <div class="flex justify-center space-x-4">
+              <a href="#" class="w-10 h-10 rounded-full bg-deep-black/50 flex items-center justify-center hover:bg-gold hover:text-deep-black transition-colors">
+                <i class="fa fa-instagram"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-full bg-deep-black/50 flex items-center justify-center hover:bg-gold hover:text-deep-black transition-colors">
+                <i class="fa fa-facebook"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-full bg-deep-black/50 flex items-center justify-center hover:bg-gold hover:text-deep-black transition-colors">
+                <i class="fa fa-twitter"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-full bg-deep-black/50 flex items-center justify-center hover:bg-gold hover:text-deep-black transition-colors">
+                <i class="fa fa-linkedin"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- 页脚 -->
+  <footer class="py-12 bg-deep-black border-t border-gray-800">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center space-x-3 mb-6 md:mb-0">
+          <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center">
+            <span class="text-deep-black font-display font-bold text-xl">QW</span>
+          </div>
+          <span class="text-xl font-display font-light tracking-wider">QUWINGS</span>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-6 md:mb-0">
+          <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">关于我们</a>
+          <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">可持续发展</a>
+          <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">隐私政策</a>
+          <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">服务条款</a>
+          <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">招贤纳士</a>
+          <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">新闻中心</a>
+        </div>
+        
+        <p class="text-gray-600 text-sm text-center md:text-right">© 2023 QuWings Intelligent Technology Switzerland. 保留所有权利。</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-deep-black/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+        navbar.classList.remove('py-6');
+      } else {
+        navbar.classList.remove('bg-deep-black/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+        navbar.classList.add('py-6');
+      }
+    });
+    
+    // 移动端菜单切换
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+      } else {
+        mobileMenuBtn.innerHTML = '<i class="fa fa-times"></i>';
+      }
+    });
+    
+    // 页面加载动画
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('hero-title').classList.remove('opacity-0', 'translate-y-8');
+      }, 300);
+      
+      setTimeout(() => {
+        document.getElementById('hero-desc').classList.remove('opacity-0', 'translate-y-8');
+      }, 600);
+      
+      setTimeout(() => {
+        document.getElementById('hero-cta').classList.remove('opacity-0', 'translate-y-8');
+      }, 900);
+      
+      // 平滑滚动
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // 关闭移动菜单
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+          }
+          
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 100,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
